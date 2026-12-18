@@ -3,27 +3,40 @@
 {% block title %}Program Unggulan{% endblock %}
 
 {% block content %}
-<section class="page-header">
-    <div class="container">
-        <h1 class="animate-fade-in">Program Unggulan</h1>
-        <p class="animate-slide-up">Kami menyediakan beragam program pendidikan untuk mendukung potensi dan bakat siswa.
-        </p>
+<section class="page-hero">
+    <div class="container page-hero-inner">
+        <h1 class="page-hero-title hero-anim" style="--delay: 0.06s;">Program Unggulan</h1>
+        <p class="page-hero-subtitle hero-anim" style="--delay: 0.14s;">Kurikulum diniyah terarah untuk membentuk santri yang fasih membaca Al-Qur’an, terampil beribadah, dan berakhlakul karimah.</p>
     </div>
 </section>
 
-<section class="programs-full-section">
+<section class="section">
     <div class="container">
-        <div class="program-list">
+        <div class="program-grid">
             {% for program in data.programs %}
-                        <div class="program-card-item animate-on-scroll fade-in"> {# Penambahan kelas animasi #}
-                <div class="program-icon">
-                    {# Menggunakan tag <img> untuk menampilkan gambar #}
-                    <img src="{{ url_for('static', filename=program.image_url) }}" alt="{{ program.title }}">
+            <article class="program-card" data-animate="fade-up" style="--stagger: {{ loop.index0 }};">
+                <div class="program-card-head">
+                    <div class="program-medallion program-medallion-lg">
+                        <img src="{{ url_for('static', filename=program.image_url) }}" alt="{{ program.title }}" loading="lazy">
+                    </div>
+                    <span class="program-tag">{{ program.tag }}</span>
                 </div>
-                <h3>{{ program.title }}</h3>
-                <p>{{ program.desc }}</p>
-            </div>
+                <h3 class="program-card-title">{{ program.title }}</h3>
+                <p class="program-card-desc">{{ program.desc }}</p>
+            </article>
             {% endfor %}
+        </div>
+
+        <div class="schedule-card" data-animate="fade-up">
+            <div>
+                <span class="eyebrow">Jadwal Belajar Rutin</span>
+                <h3>Kegiatan Belajar Mengajar Sore</h3>
+                <p>Dilaksanakan setiap <strong>{{ data.contact_info_data.hours }} WIB</strong> bertempat di {{ data.contact_info_data.address }}.</p>
+            </div>
+            <a href="{{ url_for('psdb') }}" class="btn btn-primary">
+                <span>Daftar PSDB {{ data.psdb_info.tahun_ajaran }}</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
         </div>
     </div>
 </section>

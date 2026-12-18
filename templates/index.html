@@ -1,48 +1,259 @@
 {% extends 'base.html' %}
 
 {% block title %}Beranda{% endblock %}
+{% block body_class %}page-home{% endblock %}
 
 {% block content %}
-<section class="hero-section">
-    <div class="slideshow-container">
-        <div class="slide fade" style="background-image: url('{{ url_for("static", filename="images/hero-slides/slide2.jpg") }}');"></div>
-        <div class="slide fade" style="background-image: url('{{ url_for("static", filename="images/hero-slides/slide1.jpg") }}');"></div>
-        <div class="slide fade" style="background-image: url('{{ url_for("static", filename="images/hero-slides/slide3.jpg") }}');"></div>
-        <div class="slide fade" style="background-image: url('{{ url_for("static", filename="images/hero-slides/slide4.jpg") }}');"></div>
-        <div class="slide fade" style="background-image: url('{{ url_for("static", filename="images/hero-slides/slide5.jpg") }}');"></div>
-        <div class="slide fade" style="background-image: url('{{ url_for("static", filename="images/hero-slides/slide6.jpg") }}');"></div>
-    </div>
-    <div class="hero-content">
-        <h1 class="hero-title animate-fade-in">{{ data.nama }}</h1>
-        <p class="hero-subtitle animate-slide-up">{{ data.visi }}</p>
-    </div>
-</section>
-
-<section class="about-summary">
-    <div class="container animate-on-scroll fade-in">
-        <h2>Tentang Kami</h2>
-        <p>Kami hadir untuk menanamkan nilai-nilai Islam sejak dini, membekali santri dengan ilmu, iman, dan akhlak
-            mulia. Dengan pendidikan yang terarah, kami berharap lahir generasi yang berkarakter islami, cerdas, dan
-            mampu menghadapi tantangan zaman.</p>
-        <a href="/about" class="btn">Selengkapnya</a>
-    </div>
-</section>
-
-<section class="programs-summary">
-    <div class="container animate-on-scroll fade-in">
-        <h2>Program Unggulan</h2>
-        <div class="program-cards">
-            {% for program in data.programs %}
-            <div class="card animate-on-scroll slide-up">
-                {% if program.image_url %} {# Cek apakah image_url ada #}
-                <div class="program-summary-icon"> {# Tambahkan div untuk styling ikon #}
-                    <img src="{{ url_for('static', filename=program.image_url) }}" alt="{{ program.title }}">
-                </div>
-                {% endif %}
-                <h3>{{ program.title }}</h3>
-                <p>{{ program.desc }}</p>
+<!-- Modern Split Hero -->
+<section class="hero-split" aria-label="Sorotan Utama MDTA Nurul Huda Muarareja">
+    <div class="hero-ambient" aria-hidden="true"></div>
+    <div class="container hero-split-grid">
+        <!-- Left: Institutional Copy & Actions -->
+        <div class="hero-copy">
+            <div class="hero-pills hero-anim" style="--delay: 0s;">
+                <span class="pill pill-gold">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <span>{{ data.akreditasi }}</span>
+                </span>
+                <span class="pill pill-emerald">PSDB {{ data.psdb_info.tahun_ajaran }} Dibuka</span>
             </div>
+
+            <h1 class="hero-title hero-anim" style="--delay: 0.06s;">
+                Membangun Generasi <span class="text-gradient">Qur’ani, Cerdas &amp; Berakhlak Mulia</span>
+            </h1>
+
+            <p class="hero-subtitle hero-anim" style="--delay: 0.12s;">
+                <strong>{{ data.nama }}</strong> — {{ data.tagline }}. Lembaga pendidikan diniyah terpercaya sejak {{ data.tahun_berdiri }} yang membimbing santri menguasai Al-Qur’an, praktik ibadah, dan karakter Islami.
+            </p>
+
+            <div class="hero-actions hero-anim" style="--delay: 0.18s;">
+                <a href="{{ url_for('psdb') }}" class="btn btn-primary btn-lg">
+                    <span>Daftar PSDB {{ data.psdb_info.tahun_ajaran }}</span>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+                <a href="{{ url_for('about') }}" class="btn btn-secondary btn-lg">Pelajari Profil</a>
+            </div>
+
+            <div class="hero-metrics hero-anim" style="--delay: 0.22s;">
+                <div class="metric-item">
+                    <strong data-count-to="{{ data.tahun_berdiri }}" data-count-from="1950">{{ data.tahun_berdiri }}</strong>
+                    <span>Tahun Berdiri</span>
+                </div>
+                <div class="metric-divider" aria-hidden="true"></div>
+                <div class="metric-item">
+                    <strong>{{ data.akreditasi }}</strong>
+                    <span>Mutu Teruji</span>
+                </div>
+                <div class="metric-divider" aria-hidden="true"></div>
+                <div class="metric-item">
+                    <strong>15.00–17.00</strong>
+                    <span>Senin – Sabtu</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Clean Framed Showcase Carousel -->
+        <div class="hero-showcase hero-anim" style="--delay: 0.2s;">
+            <div class="showcase-frame" id="heroSlideshow">
+                {% for slide in data.hero_slides %}
+                <div class="showcase-slide {% if loop.first %}active{% endif %}" data-caption="{{ slide.caption }}">
+                    <img src="{{ url_for('static', filename=slide.src) }}" alt="{{ slide.caption }}">
+                </div>
+                {% endfor %}
+
+                <div class="showcase-footer">
+                    <div class="showcase-caption-wrap">
+                        <span class="showcase-counter" id="heroCounter">01 / 0{{ data.hero_slides|length }}</span>
+                        <p class="showcase-caption" id="heroCaption">{{ data.hero_slides[0].caption }}</p>
+                    </div>
+                    <div class="showcase-nav">
+                        <button type="button" class="showcase-btn" id="heroPrev" aria-label="Foto sebelumnya">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        </button>
+                        <button type="button" class="showcase-btn" id="heroNext" aria-label="Foto berikutnya">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="showcase-progress-track" aria-hidden="true">
+                    <div class="showcase-progress-bar" id="heroProgressBar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Institutional Value Strip -->
+<section class="section-compact value-strip" aria-label="Keunggulan Utama">
+    <div class="container">
+        <div class="value-grid">
+            <div class="value-card" data-animate="fade-up" style="--stagger: 0;">
+                <div class="value-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                </div>
+                <div>
+                    <h3>Terakreditasi A</h3>
+                    <p>Standar mutu pembelajaran diniyah yang diakui di Kota Tegal.</p>
+                </div>
+            </div>
+            <div class="value-card" data-animate="fade-up" style="--stagger: 1;">
+                <div class="value-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                </div>
+                <div>
+                    <h3>Kurikulum Terpadu</h3>
+                    <p>Memadukan Tartil Al-Qur’an, praktik ibadah, dan akhlak harian.</p>
+                </div>
+            </div>
+            <div class="value-card" data-animate="fade-up" style="--stagger: 2;">
+                <div class="value-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                </div>
+                <div>
+                    <h3>Dewan Asatidz Berpengalaman</h3>
+                    <p>Pendidik yang sabar, berdedikasi, dan dekat dengan santri.</p>
+                </div>
+            </div>
+            <div class="value-card" data-animate="fade-up" style="--stagger: 3;">
+                <div class="value-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                </div>
+                <div>
+                    <h3>Gedung Milik Sendiri</h3>
+                    <p>Ruang kelas permanen, nyaman, dan area parkir yang aman.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Profil Singkat -->
+<section class="section about-home-section">
+    <div class="container about-home-grid">
+        <div class="about-home-visual" data-animate="fade-right">
+            <div class="media-card">
+                <img src="{{ url_for('static', filename='images/gallery/foto11.jpg') }}" alt="Santri belajar di ruang kelas MDTA Nurul Huda" loading="lazy">
+            </div>
+            <div class="media-sub-row">
+                <div class="media-mini-card">
+                    <img src="{{ url_for('static', filename='images/gallery/foto17.jpg') }}" alt="Dewan Asatidz MDTA Nurul Huda" loading="lazy">
+                    <span>Dewan Asatidz</span>
+                </div>
+                <div class="media-mini-card">
+                    <img src="{{ url_for('static', filename='images/gallery/foto16.jpg') }}" alt="Piala Prestasi PORSADIN" loading="lazy">
+                    <span>Prestasi PORSADIN</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-home-copy" data-animate="fade-left">
+            <span class="eyebrow">Tentang Madrasah</span>
+            <h2 class="section-heading">Pendidikan Islam yang Terarah, Hangat, dan Berkarakter</h2>
+            <p class="body-lead">
+                Kami hadir untuk menanamkan nilai-nilai Islam sejak dini, membekali santri dengan ilmu, iman, dan akhlak mulia. Dengan pendidikan yang terarah, kami berharap lahir generasi yang berkarakter Islami, cerdas, dan mampu menghadapi tantangan zaman.
+            </p>
+            <ul class="check-list">
+                <li>Didirikan sejak tahun {{ data.tahun_berdiri }} di Kelurahan Muarareja, Kota Tegal.</li>
+                <li>Aktif membina santri dalam lomba PORSADIN, PERSADA, dan syiar hari besar Islam.</li>
+                <li>Didukung gedung permanen milik sendiri dan lingkungan belajar yang aman.</li>
+            </ul>
+            <div class="inline-actions">
+                <a href="{{ url_for('about') }}" class="btn btn-primary">
+                    <span>Baca Profil Lengkap</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+                <a href="{{ url_for('contact') }}" class="btn btn-secondary">Kunjungi Madrasah</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Program Unggulan -->
+<section class="section surface-alt-section">
+    <div class="container">
+        <div class="section-header-center" data-animate="fade-up">
+            <span class="eyebrow">Kurikulum Diniyah</span>
+            <h2 class="section-heading">Program Unggulan Madrasah</h2>
+            <p class="section-subtitle">Tiga pilar pembinaan utama yang dirancang untuk membangun fondasi ibadah, akhlak, dan kecintaan santri terhadap Al-Qur’an.</p>
+        </div>
+
+        <div class="program-grid">
+            {% for program in data.programs %}
+            <article class="program-card" data-animate="fade-up" style="--stagger: {{ loop.index0 }};">
+                <div class="program-card-head">
+                    <div class="program-medallion">
+                        <img src="{{ url_for('static', filename=program.image_url) }}" alt="{{ program.title }}" loading="lazy">
+                    </div>
+                    <span class="program-tag">{{ program.tag }}</span>
+                </div>
+                <h3 class="program-card-title">{{ program.title }}</h3>
+                <p class="program-card-desc">{{ program.desc }}</p>
+            </article>
             {% endfor %}
+        </div>
+
+        <div class="section-footer-action" data-animate="fade-up">
+            <a href="{{ url_for('programs') }}" class="btn btn-secondary">
+                <span>Lihat Detail Program &amp; Jadwal</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Cuplikan Galeri -->
+<section class="section">
+    <div class="container">
+        <div class="section-header-split" data-animate="fade-up">
+            <div>
+                <span class="eyebrow">Dokumentasi</span>
+                <h2 class="section-heading">Kegiatan &amp; Prestasi Santri</h2>
+            </div>
+            <a href="{{ url_for('gallery') }}" class="text-link">
+                <span>Lihat Semua {{ data.gallery_images|length }} Foto</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+        </div>
+
+        <div class="gallery-grid">
+            {% for image in data.gallery_images[:6] %}
+            <button type="button"
+                    class="gallery-item"
+                    data-animate="scale-in"
+                    style="--stagger: {{ loop.index0 }};"
+                    data-lightbox-src="{{ url_for('static', filename='images/' + image.src) }}"
+                    data-lightbox-caption="{{ image.alt }}"
+                    aria-label="Perbesar foto: {{ image.alt }}">
+                <img src="{{ url_for('static', filename='images/' + image.src) }}" alt="{{ image.alt }}" class="gallery-image" loading="lazy">
+                <div class="gallery-overlay">
+                    <span class="gallery-zoom-badge" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                    </span>
+                    <p>{{ image.alt }}</p>
+                </div>
+            </button>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- PSDB CTA Banner -->
+<section class="section cta-section">
+    <div class="container">
+        <div class="cta-box" data-animate="fade-up">
+            <div class="cta-copy">
+                <span class="pill pill-light">PSDB Tahun Ajaran {{ data.psdb_info.tahun_ajaran }}</span>
+                <h2>{{ data.psdb_info.subtitle }}</h2>
+                <p>Pendaftaran dibuka dalam 2 gelombang (Februari – Mei 2026). Konsultasikan pendaftaran putra-putri Anda bersama panitia kami secara langsung.</p>
+            </div>
+            <div class="cta-actions">
+                <a href="{{ url_for('psdb') }}" class="btn btn-white btn-lg">
+                    <span>Info &amp; Rincian PSDB</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+                <a href="https://wa.me/{{ data.psdb_info.whatsapp_number }}?text={{ data.psdb_info.whatsapp_message | urlencode }}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-light btn-lg">Chat WhatsApp Panitia</a>
+            </div>
         </div>
     </div>
 </section>

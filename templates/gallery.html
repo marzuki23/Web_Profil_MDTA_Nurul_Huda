@@ -3,24 +3,45 @@
 {% block title %}Galeri{% endblock %}
 
 {% block content %}
-<section class="page-header">
-    <div class="container">
-        <h1 class="animate-fade-in">Galeri</h1>
-        <p class="animate-slide-up">Lihat berbagai momen terbaik dari kegiatan di madrasah kami.</p>
+<section class="page-hero">
+    <div class="container page-hero-inner">
+        <h1 class="page-hero-title hero-anim" style="--delay: 0.06s;">Galeri Kegiatan</h1>
+        <p class="page-hero-subtitle hero-anim" style="--delay: 0.14s;">Dokumentasi pembelajaran kelas, prestasi lomba PORSADIN, kegiatan PERSADA, dan momen kebersamaan santri.</p>
     </div>
 </section>
 
-<section class="gallery-section">
-    <div class="container gallery-grid animate-on-scroll fade-in">
-        {% for image in data.gallery_images %}
-        <div class="gallery-item">
-            <img src="{{ url_for('static', filename='images/' + image.src) }}" alt="{{ image.alt }}"
-                class="gallery-image">
-            <div class="gallery-overlay">
-                <p>{{ image.alt }}</p>
+<section class="section">
+    <div class="container">
+        <div class="gallery-toolbar" data-animate="fade-up">
+            <div class="gallery-filters" role="tablist" aria-label="Filter kategori galeri">
+                <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Semua</button>
+                <button type="button" class="filter-btn" data-filter="pembelajaran" role="tab" aria-selected="false">Pembelajaran</button>
+                <button type="button" class="filter-btn" data-filter="prestasi" role="tab" aria-selected="false">Prestasi</button>
+                <button type="button" class="filter-btn" data-filter="kegiatan" role="tab" aria-selected="false">Kegiatan &amp; Hari Besar</button>
             </div>
+            <p class="gallery-count" id="galleryCount">Menampilkan <strong data-count-to="{{ data.gallery_images|length }}">{{ data.gallery_images|length }}</strong> foto</p>
         </div>
-        {% endfor %}
+
+        <div class="gallery-grid" id="galleryGrid">
+            {% for image in data.gallery_images %}
+            <button type="button"
+                    class="gallery-item"
+                    data-animate="scale-in"
+                    style="--stagger: {{ loop.index0 % 6 }};"
+                    data-category="{{ image.category | default('kegiatan') }}"
+                    data-lightbox-src="{{ url_for('static', filename='images/' + image.src) }}"
+                    data-lightbox-caption="{{ image.alt }}"
+                    aria-label="Perbesar foto: {{ image.alt }}">
+                <img src="{{ url_for('static', filename='images/' + image.src) }}" alt="{{ image.alt }}" class="gallery-image" loading="lazy">
+                <div class="gallery-overlay">
+                    <span class="gallery-zoom-badge" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                    </span>
+                    <p>{{ image.alt }}</p>
+                </div>
+            </button>
+            {% endfor %}
+        </div>
     </div>
 </section>
 {% endblock %}

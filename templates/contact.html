@@ -1,122 +1,141 @@
 {% extends 'base.html' %}
+
 {% block title %}Kontak{% endblock %}
 
 {% block content %}
-<section class="page-header">
-    <div class="container">
-        <h1 class="animate-fade-in">Kontak Kami</h1>
-        <p class="animate-slide-up">Silakan hubungi kami melalui formulir di bawah ini atau melalui informasi kontak
-            yang tersedia.</p>
+<section class="page-hero">
+    <div class="container page-hero-inner">
+        <h1 class="page-hero-title hero-anim" style="--delay: 0.06s;">Kontak &amp; Lokasi</h1>
+        <p class="page-hero-subtitle hero-anim" style="--delay: 0.14s;">Hubungi pengurus MDTA Nurul Huda Muarareja melalui formulir pesan, telepon, atau kunjungi langsung pada jam operasional.</p>
     </div>
 </section>
 
-<section class="contact-section">
-    <div class="container contact-grid animate-on-scroll fade-in">
-        <div class="contact-info">
-            <h3>Hubungi Kami</h3>
-            <ul class="contact-info-list">
-                <li>
-                    <div class="icon-wrapper">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                            class="feather feather-map-pin">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                            <circle cx="12" cy="10" r="3"></circle>
-                        </svg>
-                    </div>
-                    <span><strong>Alamat:</strong> {{ data.contact_info_data.address }}</span>
-                </li>
-                <li>
-                    <div class="icon-wrapper">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                            class="feather feather-phone">
-                            <path
-                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
-                            </path>
-                        </svg>
-                    </div>
-                    <span><strong>Telepon:</strong> <a href="tel:{{ data.contact_info_data.phone }}"
-                            class="contact-link">{{ data.contact_info_data.phone }}</a></span>
-                </li>
-                <li>
-                    <div class="icon-wrapper">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                            class="feather feather-mail">
-                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
-                            </path>
-                            <polyline points="22,6 12,13 2,6"></polyline>
-                        </svg>
-                    </div>
-                    <span><strong>Email:</strong> <a href="mailto:{{ data.contact_info_data.email }}"
-                            class="contact-link">{{ data.contact_info_data.email }}</a></span>
-                </li>
-                <li>
-                    <div class="icon-wrapper">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                            class="feather feather-clock">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <polyline points="12 6 12 12 16 14"></polyline>
-                        </svg>
-                    </div>
-                    <span><strong>Jam Kerja:</strong> {{ data.contact_info_data.hours }}</span>
-                </li>
-            </ul>
+<section class="section">
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-stack">
+            {% for category, message in messages %}
+            <div class="flash-alert flash-{{ category }}" role="alert">
+                <span class="flash-icon" aria-hidden="true">
+                    {% if category == 'success' %}
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    {% else %}
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                    {% endif %}
+                </span>
+                <span class="flash-text">{{ message }}</span>
+                <button type="button" class="flash-close" aria-label="Tutup notifikasi">&times;</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
 
-            <div class="social-media-links">
-                <h3>Ikuti Kami</h3>
-                <a href="{{ data.contact_info_data.instagram_url }}" target="_blank" class="social-icon-link">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="feather feather-instagram">
-                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                    </svg>
-                </a>
-                <a href="{{ data.contact_info_data.tiktok_url }}" target="_blank" class="social-icon-link">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="feather feather-tiktok">
-                        <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
-                    </svg>
-                </a>
-                <a href="{{ data.contact_info_data.youtube_url }}" target="_blank" class="social-icon-link">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="feather feather-youtube">
-                        <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.54c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.25z"></path>
-                        <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
-                    </svg>
-                </a>
+        <div class="contact-grid">
+            <div class="contact-card" data-animate="fade-right">
+                <span class="eyebrow">Informasi Resmi</span>
+                <h3>Hubungi Kami</h3>
+
+                <ul class="contact-info-list">
+                    <li>
+                        <div class="icon-wrapper" aria-hidden="true">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        </div>
+                        <div class="contact-detail">
+                            <span class="contact-label">Alamat</span>
+                            <span class="contact-value">{{ data.contact_info_data.address }}</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="icon-wrapper" aria-hidden="true">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        </div>
+                        <div class="contact-detail">
+                            <span class="contact-label">Telepon</span>
+                            <a href="tel:{{ data.contact_info_data.phone }}" class="contact-link">{{ data.contact_info_data.phone }}</a>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="icon-wrapper" aria-hidden="true">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        </div>
+                        <div class="contact-detail">
+                            <span class="contact-label">Email</span>
+                            <a href="mailto:{{ data.contact_info_data.email }}" class="contact-link">{{ data.contact_info_data.email }}</a>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="icon-wrapper" aria-hidden="true">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        </div>
+                        <div class="contact-detail">
+                            <span class="contact-label">Jam Operasional</span>
+                            <span class="contact-value">{{ data.contact_info_data.hours }} WIB</span>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="social-media-links">
+                    <h4>Media Sosial Resmi</h4>
+                    <div class="social-row">
+                        <a href="{{ data.contact_info_data.instagram_url }}" target="_blank" rel="noopener noreferrer" class="social-pill">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                            <span>Instagram</span>
+                        </a>
+                        <a href="{{ data.contact_info_data.tiktok_url }}" target="_blank" rel="noopener noreferrer" class="social-pill">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+                            <span>TikTok</span>
+                        </a>
+                        <a href="{{ data.contact_info_data.youtube_url }}" target="_blank" rel="noopener noreferrer" class="social-pill">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.54c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.25z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                            <span>YouTube</span>
+                        </a>
+                    </div>
+                </div>
             </div>
 
-            <div class="contact-map">
-                <h3>Lokasi Kami</h3>
-                <iframe src="{{ data.contact_info_data.google_maps_embed_url }}" width="100%" height="300"
-                    style="border:0;" allowfullscreen="" loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div class="contact-card" data-animate="fade-left">
+                <span class="eyebrow">Pesan Langsung</span>
+                <h3>Kirim Pesan</h3>
+                <p class="form-intro">Silakan tulis pertanyaan mengenai kurikulum, jadwal belajar, atau pendaftaran santri baru.</p>
+
+                <form action="{{ url_for('contact') }}" method="post" class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Nama Lengkap</label>
+                        <input type="text" id="name" name="name" placeholder="Masukkan nama lengkap Anda" required autocomplete="name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Alamat Email</label>
+                        <input type="email" id="email" name="email" placeholder="contoh@email.com" required autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Pesan Anda</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Tulis pertanyaan atau pesan Anda di sini..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block btn-lg">
+                        <span>Kirim Pesan</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </button>
+                </form>
             </div>
         </div>
-        <div class="contact-form-container">
-            <h3>Kirim Pesan</h3>
-            <form action="#" method="post" class="contact-form">
-                <div class="form-group">
-                    <label for="name">Nama Lengkap</label>
-                    <input type="text" id="name" name="name" required>
+
+        <div class="contact-card contact-map-card" data-animate="fade-up">
+            <div class="map-card-header">
+                <div>
+                    <span class="eyebrow">Peta Madrasah</span>
+                    <h3>Lokasi Kami</h3>
                 </div>
-                <div class="form-group">
-                    <label for="email">Alamat Email</label>
-                    <input type="email" id="email" name="email" required>
-                </div>
-                <div class="form-group">
-                    <label for="message">Pesan Anda</label>
-                    <textarea id="message" name="message" rows="5" required></textarea>
-                </div>
-                <button type="submit" class="btn">Kirim Pesan</button>
-            </form>
+                <p class="map-address-note">{{ data.contact_info_data.address }}</p>
+            </div>
+            <div class="map-frame-wrap">
+                <iframe src="{{ data.contact_info_data.google_maps_embed_url }}"
+                        title="Lokasi MDTA Nurul Huda Muarareja"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
         </div>
     </div>
 </section>

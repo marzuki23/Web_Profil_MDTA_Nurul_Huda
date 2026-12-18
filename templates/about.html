@@ -1,52 +1,83 @@
 {% extends 'base.html' %}
+
 {% block title %}Tentang Kami{% endblock %}
+
 {% block content %}
-<section class="page-header">
-    <div class="container">
-        <h1 class="animate-fade-in">Tentang Kami</h1>
+<section class="page-hero">
+    <div class="container page-hero-inner">
+        <h1 class="page-hero-title hero-anim" style="--delay: 0.06s;">Tentang MDTA Nurul Huda</h1>
+        <p class="page-hero-subtitle hero-anim" style="--delay: 0.14s;">Mengenal sejarah pengabdian sejak {{ data.tahun_berdiri }}, keunggulan kurikulum, fasilitas belajar, serta visi dan misi madrasah.</p>
     </div>
 </section>
-<section class="profile-section">
+
+<section class="section">
     <div class="container">
-        <h2 class="section-title animate-on-scroll fade-in">Profil Madrasah</h2>
         <div class="profile-grid">
-            <div class="profile-card animate-on-scroll slide-up">
-                <div class="profile-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-book-open"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+            <article class="info-card" data-animate="fade-up" style="--stagger: 0;">
+                <div class="card-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
                 </div>
                 <h3>Sejarah Kami</h3>
-                <p>Madrasah Diniyah Takmiliyah Awaliyah Nurul Huda Muarareja didirikan pada tahun 1990 dengan semangat untuk menyediakan pendidikan Islam berkualitas. Berawal dari sebuah madrasah kecil, kini kami telah berkembang menjadi lembaga pendidikan yang diakui.</p>
-            </div>
-            <div class="profile-card animate-on-scroll slide-up" style="animation-delay: 0.2s;">
-                <div class="profile-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-award"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                <p>Madrasah Diniyah Takmiliyah Awaliyah Nurul Huda Muarareja didirikan pada tahun 1990 dengan semangat menyediakan pendidikan Islam berkualitas. Berawal dari sebuah madrasah kecil, kini kami telah berkembang menjadi lembaga pendidikan terakreditasi A yang diakui masyarakat.</p>
+            </article>
+
+            <article class="info-card" data-animate="fade-up" style="--stagger: 1;">
+                <div class="card-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
                 </div>
                 <h3>Keunggulan</h3>
-                <p>Kami bangga dengan kurikulum terpadu yang memadukan ilmu agama dan umum, fokus pada pengembangan karakter, serta guru-guru yang berdedikasi dan berpengalaman.</p>
-            </div>
-            <div class="profile-card animate-on-scroll slide-up" style="animation-delay: 0.4s;">
-                <div class="profile-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-home"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <p>Kami mengedepankan kurikulum terpadu yang memadukan ilmu agama dan pembinaan karakter harian, dibimbing oleh Dewan Asatidz yang sabar, berdedikasi, dan berpengalaman.</p>
+            </article>
+
+            <article class="info-card" data-animate="fade-up" style="--stagger: 2;">
+                <div class="card-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
                 </div>
                 <h3>Fasilitas</h3>
-                <p>Madrasah kami dilengkapi dengan ruang kelas yang nyaman, serta fasilitas sanitasi yang bersih dan layak untuk mendukung proses belajar mengajar.</p>
+                <p>Madrasah memiliki gedung milik sendiri dengan ruang kelas permanen yang nyaman, area parkir yang aman, serta fasilitas sanitasi yang bersih dan layak untuk mendukung proses belajar.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section surface-alt-section">
+    <div class="container">
+        <div class="visi-misi-grid">
+            <div class="visi-box" data-animate="fade-right">
+                <span class="pill pill-light">Visi Madrasah</span>
+                <blockquote class="visi-quote">“{{ data.visi }}”</blockquote>
+                <p class="visi-meta">{{ data.nama }} · {{ data.akreditasi }}</p>
+            </div>
+
+            <div class="misi-box" data-animate="fade-left">
+                <span class="eyebrow">Arah Pendidikan</span>
+                <h2 class="section-heading">Misi Kami</h2>
+                <ul class="mission-list">
+                    {% for misi in data.misi %}
+                    <li class="mission-item" data-animate="fade-up" style="--stagger: {{ loop.index0 }};">
+                        <span class="mission-num">0{{ loop.index }}</span>
+                        <span>{{ misi }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
             </div>
         </div>
     </div>
 </section>
 
-<section class="content-section">
-    <div class="container animate-on-scroll fade-in">
-        <h2 class="section-title">Visi & Misi</h2>
-        <p class="lead">{{ data.visi }}</p>
-        <ul class="mission-list">
-            {% for misi in data.misi %}
-            <li>
-                <!-- <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check-circle"><path d="M22 11.08V12a10 10 0 1 1-5.93-8.93"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> -->
-                {{ misi }}
-            </li>
-            {% endfor %}
-        </ul>
+<section class="section">
+    <div class="container">
+        <div class="faculty-card" data-animate="fade-up">
+            <div class="faculty-photo">
+                <img src="{{ url_for('static', filename='images/gallery/foto17.jpg') }}" alt="Dewan Asatidz MDTA Nurul Huda Muarareja" loading="lazy">
+            </div>
+            <div class="faculty-copy">
+                <span class="eyebrow">Tenaga Pendidik</span>
+                <h2 class="section-heading">Dewan Asatidz Berdedikasi</h2>
+                <p class="body-lead">Kegiatan belajar mengajar di MDTA Nurul Huda Muarareja dibimbing oleh Dewan Asatidz dan Ustadzah yang berkomitmen mendampingi perkembangan bacaan Al-Qur’an, ibadah, dan akhlak setiap santri secara konsisten.</p>
+                <a href="{{ url_for('gallery') }}" class="btn btn-secondary">Lihat Dokumentasi Kegiatan</a>
+            </div>
+        </div>
     </div>
 </section>
 {% endblock %}
