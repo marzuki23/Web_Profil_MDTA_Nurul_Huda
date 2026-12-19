@@ -120,7 +120,7 @@ madrasah_data = {
         'tahun_ajaran': '2027/2028',
         'subtitle': 'Madrasah Pilihan, Masa Depan Gemilang — Bergabunglah bersama keluarga besar MDTA Nurul Huda Muarareja!',
         'description': 'Kami membuka kesempatan bagi calon santri untuk menempuh pendidikan diniyah berkualitas dengan kurikulum terpadu, bimbingan Dewan Asatidz berpengalaman, dan lingkungan Islami yang kondusif.',
-        'image': 'brosur psdb.jpeg',
+        'image': 'brosur-psdb.jpg',
         'form_url': 'https://docs.google.com/forms/d/e/1FAIpQLSdBahTGcrinfFWTGfTu5qVyheEcjawLrUbeAN4y2VFzehmxUA/viewform?usp=dialog',
         'contact_person': 'Panitia PSDB',
         'whatsapp_number': '6282323939692',
