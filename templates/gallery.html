@@ -13,6 +13,7 @@
 <section class="section">
     <div class="container">
         <div class="gallery-toolbar" data-animate="fade-up">
+            <!-- Filter Desktop (Pill Tabs) -->
             <div class="gallery-filters" role="tablist" aria-label="Filter kategori galeri">
                 <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Semua</button>
                 <button type="button" class="filter-btn" data-filter="kelas" role="tab" aria-selected="false">Kelas &amp; Pengajar</button>
@@ -20,6 +21,27 @@
                 <button type="button" class="filter-btn" data-filter="prestasi" role="tab" aria-selected="false">Prestasi</button>
                 <button type="button" class="filter-btn" data-filter="kegiatan" role="tab" aria-selected="false">Kegiatan &amp; Hari Besar</button>
             </div>
+
+            <!-- Filter Mobile (Dropdown Rapi) -->
+            <div class="gallery-filter-mobile">
+                <label for="galleryFilterSelect" class="sr-only">Pilih kategori galeri</label>
+                <div class="gallery-select-wrap">
+                    <span class="gallery-select-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+                    </span>
+                    <select id="galleryFilterSelect" class="gallery-filter-select" aria-label="Filter kategori galeri">
+                        <option value="all">Semua Kategori</option>
+                        <option value="kelas">Kelas &amp; Pengajar</option>
+                        <option value="pembelajaran">Pembelajaran</option>
+                        <option value="prestasi">Prestasi</option>
+                        <option value="kegiatan">Kegiatan &amp; Hari Besar</option>
+                    </select>
+                    <span class="gallery-select-chevron" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </span>
+                </div>
+            </div>
+
             <p class="gallery-count" id="galleryCount">Menampilkan <strong data-count-to="{{ data.gallery_images|length }}">{{ data.gallery_images|length }}</strong> foto</p>
         </div>
 

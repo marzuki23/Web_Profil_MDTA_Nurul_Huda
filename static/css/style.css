@@ -1871,10 +1871,75 @@ main,
 .gallery-filters {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 8px;
-    overflow-x: auto;
-    max-width: 100%;
-    padding-bottom: 4px;
+}
+
+.gallery-filter-mobile {
+    display: none;
+    width: 100%;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.gallery-select-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.gallery-select-icon,
+.gallery-select-chevron {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.gallery-select-icon {
+    left: 14px;
+    color: var(--ink-brand);
+}
+
+.gallery-select-chevron {
+    right: 14px;
+    color: var(--ink-muted);
+}
+
+.gallery-filter-select {
+    width: 100%;
+    height: 46px;
+    padding: 0 42px 0 40px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg-card);
+    color: var(--ink-heading);
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    font-weight: 700;
+    appearance: none;
+    -webkit-appearance: none;
+    box-shadow: var(--shadow-xs);
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gallery-filter-select:focus {
+    outline: none;
+    border-color: var(--brand-500);
+    box-shadow: 0 0 0 3px var(--brand-50);
 }
 
 .filter-btn {
@@ -3911,6 +3976,24 @@ main,
 
     .brochure-toolbar {
         grid-template-columns: 1fr;
+    }
+
+    .gallery-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .gallery-filters {
+        display: none;
+    }
+
+    .gallery-filter-mobile {
+        display: block;
+    }
+
+    .gallery-count {
+        font-size: 0.84rem;
     }
 
     .faq-trigger {

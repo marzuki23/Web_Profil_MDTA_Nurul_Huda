@@ -355,39 +355,53 @@ document.addEventListener('DOMContentLoaded', () => {
        6. Gallery Filter Tabs & Global Lightbox (with Touch Swipe)
        ---------------------------------------------------------------------- */
     const filterBtns = document.querySelectorAll('.filter-btn');
+    const filterSelect = document.getElementById('galleryFilterSelect');
     const galleryCount = document.getElementById('galleryCount');
     const lightboxTriggers = Array.from(document.querySelectorAll('[data-lightbox-src]'));
 
-    if (filterBtns.length > 0 && lightboxTriggers.length > 0) {
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const filter = btn.getAttribute('data-filter');
-                filterBtns.forEach(b => {
-                    const active = b === btn;
-                    b.classList.toggle('active', active);
-                    b.setAttribute('aria-selected', String(active));
-                });
+    if ((filterBtns.length > 0 || filterSelect) && lightboxTriggers.length > 0) {
+        function applyGalleryFilter(filter) {
+            filterBtns.forEach(b => {
+                const active = b.getAttribute('data-filter') === filter;
+                b.classList.toggle('active', active);
+                b.setAttribute('aria-selected', String(active));
+            });
 
-                let count = 0;
-                lightboxTriggers.forEach(item => {
-                    const cat = item.getAttribute('data-category');
-                    const visible = filter === 'all' || cat === filter;
-                    item.classList.toggle('is-hidden', !visible);
-                    item.classList.remove('filter-enter');
-                    if (visible) {
-                        item.classList.add('is-visible');
-                        item.style.animationDelay = `${Math.min(count, 8) * 35}ms`;
-                        void item.offsetWidth;
-                        item.classList.add('filter-enter');
-                        count++;
-                    }
-                });
+            if (filterSelect && filterSelect.value !== filter) {
+                filterSelect.value = filter;
+            }
 
-                if (galleryCount) {
-                    galleryCount.innerHTML = `Menampilkan <strong>${count}</strong> foto`;
+            let count = 0;
+            lightboxTriggers.forEach(item => {
+                const cat = item.getAttribute('data-category');
+                const visible = filter === 'all' || cat === filter;
+                item.classList.toggle('is-hidden', !visible);
+                item.classList.remove('filter-enter');
+                if (visible) {
+                    item.classList.add('is-visible');
+                    item.style.animationDelay = `${Math.min(count, 8) * 35}ms`;
+                    void item.offsetWidth;
+                    item.classList.add('filter-enter');
+                    count++;
                 }
             });
+
+            if (galleryCount) {
+                galleryCount.innerHTML = `Menampilkan <strong>${count}</strong> foto`;
+            }
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                applyGalleryFilter(btn.getAttribute('data-filter'));
+            });
         });
+
+        if (filterSelect) {
+            filterSelect.addEventListener('change', () => {
+                applyGalleryFilter(filterSelect.value);
+            });
+        }
     }
 
     const lightbox = document.getElementById('galleryLightbox');
