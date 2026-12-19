@@ -204,8 +204,41 @@
     </div>
 </section>
 
+<!-- Berita & Prestasi Terbaru -->
+<section class="section news-section" aria-label="Berita dan Prestasi Terbaru">
+    <div class="container">
+        <div class="section-header-center" data-animate="fade-up">
+            <span class="eyebrow">Kabar Madrasah</span>
+            <h2 class="section-heading">Berita &amp; Prestasi Terbaru</h2>
+            <p class="section-subtitle">Informasi terkini seputar pendaftaran santri baru, capaian lomba PORSADIN, dan kegiatan akademik MDTA Nurul Huda Muarareja.</p>
+        </div>
+
+        <div class="news-grid">
+            {% for item in data.berita %}
+            <article class="news-card" data-animate="fade-up" style="--stagger: {{ loop.index0 }};">
+                <a href="{{ url_for(item.tautan_endpoint) }}" class="news-thumb">
+                    <img src="{{ url_for('static', filename=item.gambar) }}" alt="{{ item.judul }}" class="{% if item.portrait %}object-top{% endif %}" loading="lazy">
+                    <span class="news-badge">{{ item.kategori }}</span>
+                </a>
+                <div class="news-body">
+                    <span class="news-date">{{ item.tanggal }}</span>
+                    <h3 class="news-title">
+                        <a href="{{ url_for(item.tautan_endpoint) }}">{{ item.judul }}</a>
+                    </h3>
+                    <p class="news-excerpt">{{ item.ringkasan }}</p>
+                    <a href="{{ url_for(item.tautan_endpoint) }}" class="text-link news-link">
+                        <span>{{ item.tautan_label }}</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
 <!-- Cuplikan Galeri -->
-<section class="section">
+<section class="section surface-alt-section">
     <div class="container">
         <div class="section-header-split" data-animate="fade-up">
             <div>

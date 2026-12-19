@@ -553,6 +553,16 @@ main,
     flex-shrink: 0;
 }
 
+.top-bar-hijri {
+    color: #6EE7B7;
+    font-weight: 600;
+}
+
+.top-bar-hijri:empty,
+.top-bar-hijri:empty + .hijri-sep {
+    display: none;
+}
+
 .top-bar-divider {
     opacity: 0.3;
 }
@@ -1741,6 +1751,112 @@ main,
 }
 
 /* ==========================================================================
+   Berita & Prestasi Terbaru (Homepage)
+   ========================================================================== */
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.news-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-xs);
+    transition: transform 0.3s var(--ease-smooth), border-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.news-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--brand-500);
+    box-shadow: var(--shadow-md);
+}
+
+.news-thumb {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #0F172A;
+}
+
+.news-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s var(--ease-smooth);
+}
+
+.news-thumb img.object-top {
+    object-position: center 16%;
+}
+
+.news-card:hover .news-thumb img {
+    transform: scale(1.06);
+}
+
+.news-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 11px;
+    border-radius: var(--radius-pill);
+    background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #6EE7B7;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.news-body {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.news-date {
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-brand);
+    margin-bottom: 8px;
+}
+
+.news-title {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--ink-heading);
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    margin-bottom: 10px;
+}
+
+.news-title a:hover {
+    color: var(--ink-brand);
+}
+
+.news-excerpt {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    line-height: 1.65;
+    margin-bottom: 18px;
+    flex: 1;
+}
+
+.news-link {
+    font-size: 0.86rem;
+    margin-top: auto;
+}
+
+/* ==========================================================================
    Gallery & Lightbox
    ========================================================================== */
 .gallery-toolbar {
@@ -2281,6 +2397,18 @@ main,
     font-weight: 600;
 }
 
+.brochure-toolbar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.brochure-toolbar .btn {
+    padding: 10px 14px;
+    font-size: 0.86rem;
+}
+
 .psdb-cta-panel {
     display: flex;
     flex-direction: column;
@@ -2411,6 +2539,97 @@ main,
     margin-top: 14px;
     font-size: 0.85rem;
     color: var(--ink-muted);
+}
+
+/* FAQ Accordion on PSDB */
+.faq-section {
+    margin-top: 64px;
+}
+
+.faq-header {
+    margin-bottom: 32px;
+}
+
+.faq-list {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.faq-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-xs);
+    overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.faq-item.is-open {
+    border-color: var(--brand-500);
+    box-shadow: var(--shadow-sm);
+}
+
+.faq-trigger {
+    width: 100%;
+    padding: 18px 22px;
+    background: transparent;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--ink-heading);
+    line-height: 1.45;
+}
+
+.faq-trigger:hover {
+    color: var(--ink-brand);
+}
+
+.faq-chevron {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: var(--bg-secondary-btn);
+    color: var(--ink-brand);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s var(--ease-smooth), background-color 0.2s ease, color 0.2s ease;
+}
+
+.faq-item.is-open .faq-chevron {
+    transform: rotate(180deg);
+    background: var(--brand-600);
+    color: #FFFFFF;
+}
+
+.faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.32s var(--ease-smooth);
+}
+
+.faq-item.is-open .faq-panel {
+    grid-template-rows: 1fr;
+}
+
+.faq-panel-inner {
+    overflow: hidden;
+}
+
+.faq-panel-inner p {
+    padding: 0 22px 20px;
+    font-size: 0.93rem;
+    color: var(--ink-muted);
+    line-height: 1.72;
 }
 
 /* ==========================================================================
@@ -2901,6 +3120,23 @@ main,
     flex-wrap: wrap;
     font-size: 0.82rem;
     color: #64748B;
+}
+
+.footer-meta-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.footer-hijri {
+    color: #6EE7B7;
+    font-weight: 600;
+}
+
+.footer-hijri:empty,
+.footer-hijri:empty + .footer-hijri-dot {
+    display: none;
 }
 
 /* Back to Top (ditempatkan rapi di atas tombol Chatbot) */
@@ -3493,6 +3729,7 @@ main,
     }
 
     .program-grid,
+    .news-grid,
     .profile-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -3664,11 +3901,25 @@ main,
 
     .value-grid,
     .program-grid,
+    .news-grid,
     .profile-grid,
     .gallery-grid,
     .footer-grid {
         grid-template-columns: 1fr;
         gap: 14px;
+    }
+
+    .brochure-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .faq-trigger {
+        padding: 16px;
+        font-size: 0.93rem;
+    }
+
+    .faq-panel-inner p {
+        padding: 0 16px 16px;
     }
 
     .aurora-orb-1 {

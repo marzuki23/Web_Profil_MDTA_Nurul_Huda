@@ -30,6 +30,22 @@
                         <span>Klik brosur untuk memperbesar</span>
                     </span>
                 </button>
+                <div class="brochure-toolbar">
+                    <a href="{{ url_for('static', filename='images/' + data.psdb_info.image) }}"
+                       download="Brosur-PSDB-2027-2028-MDTA-Nurul-Huda.jpg"
+                       class="btn btn-secondary">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        <span>Unduh Brosur (JPG)</span>
+                    </a>
+                    <button type="button"
+                            class="btn btn-secondary"
+                            id="sharePsdbBtn"
+                            data-share-title="PSDB {{ data.psdb_info.tahun_ajaran }} MDTA Nurul Huda Muarareja"
+                            data-share-text="Assalamu'alaikum, telah dibuka Penerimaan Santri Didik Baru (PSDB {{ data.psdb_info.tahun_ajaran }}) MDTA Nurul Huda Muarareja (Akreditasi A). Formulir online: {{ data.psdb_info.form_url }} | Info lengkap:">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                        <span>Bagikan ke WhatsApp</span>
+                    </button>
+                </div>
             </div>
 
             <div class="psdb-cta-panel">
@@ -106,6 +122,36 @@
                 </div>
                 <p class="fee-note">{{ data.psdb_info.catatan_biaya }}</p>
                 <p class="fee-note">{{ data.psdb_info.catatan_seragam }}</p>
+            </div>
+        </div>
+
+        <!-- FAQ Accordion PSDB -->
+        <div class="faq-section" data-animate="fade-up">
+            <div class="section-header-center faq-header">
+                <span class="eyebrow">Tanya Jawab</span>
+                <h2 class="section-heading">Pertanyaan yang Sering Diajukan</h2>
+                <p class="section-subtitle">Jawaban cepat seputar jadwal, biaya, seragam, dan proses pendaftaran santri baru MDTA Nurul Huda Muarareja.</p>
+            </div>
+
+            <div class="faq-list" id="psdbFaq">
+                {% for item in data.psdb_info.faq %}
+                <div class="faq-item {% if loop.first %}is-open{% endif %}">
+                    <button type="button"
+                            class="faq-trigger"
+                            aria-expanded="{{ 'true' if loop.first else 'false' }}"
+                            aria-controls="faq-answer-{{ loop.index }}">
+                        <span>{{ item.q }}</span>
+                        <span class="faq-chevron" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </span>
+                    </button>
+                    <div class="faq-panel" id="faq-answer-{{ loop.index }}">
+                        <div class="faq-panel-inner">
+                            <p>{{ item.a }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
             </div>
         </div>
     </div>

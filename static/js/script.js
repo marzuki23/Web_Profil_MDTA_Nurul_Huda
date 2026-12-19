@@ -680,4 +680,77 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    /* ----------------------------------------------------------------------
+       9. Tanggal Hijriah Otomatis (Tanpa API)
+       ---------------------------------------------------------------------- */
+    const hijriEls = document.querySelectorAll('[data-hijri-date]');
+    if (hijriEls.length > 0 && typeof Intl !== 'undefined' && Intl.DateTimeFormat) {
+        let formattedHijri = '';
+        const now = new Date();
+        for (const locale of ['id-ID-u-ca-islamic-umalqura', 'id-ID-u-ca-islamic']) {
+            try {
+                const str = new Intl.DateTimeFormat(locale, {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                }).format(now);
+                if (str) {
+                    formattedHijri = str.replace(/AH$/i, 'H').replace(/H?$/, (m) => (str.includes('H') ? '' : ' H'));
+                    break;
+                }
+            } catch (e) {}
+        }
+        if (formattedHijri) {
+            hijriEls.forEach(el => {
+                el.textContent = formattedHijri;
+            });
+        }
+    }
+
+    /* ----------------------------------------------------------------------
+       10. PSDB FAQ Accordion
+       ---------------------------------------------------------------------- */
+    const faqItems = document.querySelectorAll('#psdbFaq .faq-item');
+    if (faqItems.length > 0) {
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-trigger');
+            if (!btn) return;
+            btn.addEventListener('click', () => {
+                const willOpen = !item.classList.contains('is-open');
+                faqItems.forEach(other => {
+                    other.classList.remove('is-open');
+                    const otherBtn = other.querySelector('.faq-trigger');
+                    if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+                });
+                if (willOpen) {
+                    item.classList.add('is-open');
+                    btn.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+    }
+
+    /* ----------------------------------------------------------------------
+       11. Bagikan Info PSDB ke WhatsApp / Web Share
+       ---------------------------------------------------------------------- */
+    const sharePsdbBtn = document.getElementById('sharePsdbBtn');
+    if (sharePsdbBtn) {
+        sharePsdbBtn.addEventListener('click', async () => {
+            const title = sharePsdbBtn.getAttribute('data-share-title') || document.title;
+            const baseText = sharePsdbBtn.getAttribute('data-share-text') || '';
+            const pageUrl = window.location.href;
+            const fullText = `${baseText} ${pageUrl}`.trim();
+
+            if (navigator.share && window.innerWidth <= 768) {
+                try {
+                    await navigator.share({ title, text: baseText, url: pageUrl });
+                    return;
+                } catch (e) {
+                    if (e && e.name === 'AbortError') return;
+                }
+            }
+            window.open(`https://wa.me/?text=${encodeURIComponent(fullText)}`, '_blank', 'noopener,noreferrer');
+        });
+    }
 });

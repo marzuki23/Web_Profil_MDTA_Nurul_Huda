@@ -152,7 +152,61 @@ madrasah_data = {
             'Tempat parkir yang luas',
             'Fasilitas sanitasi bersih dan layak',
         ],
+        'faq': [
+            {
+                'q': 'Kapan jadwal pendaftaran PSDB Tahun Ajaran 2027/2028 dibuka?',
+                'a': 'Pendaftaran dibuka dalam dua gelombang: Gelombang 1 pada Februari – Maret 2027 dan Gelombang 2 pada April – Mei 2027.'
+            },
+            {
+                'q': 'Berapa total biaya pendaftaran dan apa saja yang didapatkan?',
+                'a': 'Total biaya pendaftaran adalah Rp 350.000 yang sudah mencakup Biaya Pendaftaran (Rp 70.000), SPP 1 bulan (Rp 30.000), Buku Iqro (Rp 15.000), Juz ’Amma (Rp 15.000), Buku Prestasi (Rp 20.000), dan Uang Gedung (Rp 200.000). Catatan: jika biaya belum lunas, santri hanya mendapatkan SPP 1 bulan.'
+            },
+            {
+                'q': 'Bagaimana cara pembelian seragam santri?',
+                'a': 'Seragam santri dibeli secara terpisah pada Bapak Suhirto di nomor 0882-3233-8955.'
+            },
+            {
+                'q': 'Apakah jadwal belajar mengganggu sekolah pagi (SD/MI)?',
+                'a': 'Tidak. Kegiatan belajar mengajar MDTA Nurul Huda dilaksanakan pada sore hari setiap Senin – Sabtu pukul 15.00 – 17.00 WIB, sehingga tidak berbenturan dengan sekolah formal pagi.'
+            },
+            {
+                'q': 'Bagaimana alur pendaftaran online maupun langsung di madrasah?',
+                'a': 'Calon wali santri dapat langsung mengisi Formulir Pendaftaran Online (Google Form) melalui tombol di halaman ini, lalu melakukan konfirmasi ke Panitia PSDB via WhatsApp (+62 823-2393-9692) atau datang langsung ke Jl. Brawijaya No. 168 Muarareja dengan membawa fotokopi KK dan Akta Kelahiran.'
+            },
+        ],
     },
+    'berita': [
+        {
+            'kategori': 'Pengumuman',
+            'tanggal': 'PSDB 2027/2028',
+            'judul': 'Penerimaan Santri Didik Baru Tahun Ajaran 2027/2028 Resmi Dibuka',
+            'ringkasan': 'Pendaftaran santri baru dibuka dalam 2 gelombang (Februari – Mei 2027) dengan fasilitas gedung milik sendiri dan formulir pendaftaran online.',
+            'gambar': 'images/brosur-psdb.jpg',
+            'tautan_endpoint': 'psdb',
+            'tautan_label': 'Lihat Info & Biaya PSDB',
+            'portrait': False,
+        },
+        {
+            'kategori': 'Prestasi',
+            'tanggal': 'PORSADIN IX 2026',
+            'judul': 'Santri MDTA Nurul Huda Raih Prestasi Tingkat Kota & Kecamatan',
+            'ringkasan': 'Meraih Juara 3 Sholawat Putri Tingkat Kota Tegal, serta Juara 3 Pidato Bahasa Indonesia, Bulu Tangkis Putra, dan Tenis Meja Putra Tingkat Kecamatan.',
+            'gambar': 'images/gallery/2026/juara-3-tingkat-kota-porsadin-2026.jpg',
+            'tautan_endpoint': 'gallery',
+            'tautan_label': 'Lihat Galeri Prestasi',
+            'portrait': True,
+        },
+        {
+            'kategori': 'Akademik',
+            'tanggal': 'UABD & Haflah 2026',
+            'judul': 'Sukses Pelaksanaan UABD 2026 & Apresiasi Santri Berprestasi',
+            'ringkasan': 'Santri kelas akhir mengikuti Ujian Akhir Bersama Diniyah (UABD) 2026 dan penyerahan penghargaan peringkat kelas pada Haflah Akhirussanah.',
+            'gambar': 'images/gallery/2026/peringkat-uabd-2026.jpg',
+            'tautan_endpoint': 'gallery',
+            'tautan_label': 'Lihat Dokumentasi',
+            'portrait': False,
+        },
+    ],
     'contact_info_data': {
         'address': 'Jl. Brawijaya No. 168, Muarareja, Kota Tegal, Jawa Tengah, Indonesia',
         'phone': '+62 823-1393-1437',

@@ -111,6 +111,8 @@
                 </span>
             </div>
             <div class="top-bar-right">
+                <span class="top-bar-item top-bar-hijri" data-hijri-date aria-label="Tanggal Hijriah hari ini"></span>
+                <span class="top-bar-divider hijri-sep" aria-hidden="true">|</span>
                 <a href="tel:{{ madrasah.contact_info_data.phone }}" class="top-bar-link">{{ madrasah.contact_info_data.phone }}</a>
                 <span class="top-bar-divider" aria-hidden="true">|</span>
                 <a href="mailto:{{ madrasah.contact_info_data.email }}" class="top-bar-link">{{ madrasah.contact_info_data.email }}</a>
@@ -234,7 +236,11 @@
         <div class="footer-bottom">
             <div class="container footer-bottom-inner">
                 <p>&copy; {{ current_year }} MDTA Nurul Huda Muarareja. Hak Cipta Dilindungi.</p>
-                <p>Madrasah Diniyah Takmiliyah Awaliyah · Tegal Barat, Kota Tegal</p>
+                <p class="footer-meta-right">
+                    <span class="footer-hijri" data-hijri-date></span>
+                    <span class="footer-hijri-dot" aria-hidden="true">·</span>
+                    <span>Tegal Barat, Kota Tegal</span>
+                </p>
             </div>
         </div>
     </footer>
