@@ -37,6 +37,29 @@
 </head>
 
 <body class="{% block body_class %}{% endblock %}">
+    <!-- Branded Page Preloader -->
+    <div class="page-loader" id="pageLoader" role="status" aria-label="Memuat halaman">
+        <div class="loader-core">
+            <div class="loader-orbit" aria-hidden="true">
+                <span class="loader-ring loader-ring-outer"></span>
+                <span class="loader-ring loader-ring-inner"></span>
+                <span class="loader-crest">
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="MDTA Nurul Huda">
+                </span>
+            </div>
+            <div class="loader-brand">
+                <strong>MDTA Nurul Huda</strong>
+                <span>Muarareja · Kota Tegal</span>
+            </div>
+            <div class="loader-track" aria-hidden="true">
+                <span class="loader-bar"></span>
+            </div>
+        </div>
+    </div>
+    <noscript><style>.page-loader{display:none!important;}</style></noscript>
+
+    <!-- Top Navigation Transition Bar -->
+    <div class="nav-transition-bar" id="navTransitionBar" aria-hidden="true"></div>
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
     <!-- Global Animated Background: Soft Aurora Orbs + Floating Islamic Geometric Accents -->

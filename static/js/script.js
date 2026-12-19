@@ -2,6 +2,74 @@ document.addEventListener('DOMContentLoaded', () => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* ----------------------------------------------------------------------
+       0. Branded Page Preloader & Internal Navigation Loading Bar
+       ---------------------------------------------------------------------- */
+    const pageLoader = document.getElementById('pageLoader');
+    const navTransitionBar = document.getElementById('navTransitionBar');
+
+    if (pageLoader) {
+        let loaderHidden = false;
+        const hideLoader = () => {
+            if (loaderHidden) return;
+            loaderHidden = true;
+            pageLoader.classList.add('is-done');
+            window.setTimeout(() => {
+                pageLoader.style.display = 'none';
+            }, 480);
+        };
+
+        if (prefersReducedMotion) {
+            hideLoader();
+        } else {
+            let hasVisited = false;
+            try {
+                hasVisited = sessionStorage.getItem('mdta-loaded-once') === '1';
+                sessionStorage.setItem('mdta-loaded-once', '1');
+            } catch (e) {}
+
+            // Tampil elegan ±520ms di kunjungan awal, lebih singkat ±220ms saat pindah halaman
+            const minDisplayMs = hasVisited ? 220 : 520;
+            const startTs = performance.now();
+
+            const scheduleHide = () => {
+                const elapsed = performance.now() - startTs;
+                const remaining = Math.max(0, minDisplayMs - elapsed);
+                window.setTimeout(hideLoader, remaining);
+            };
+
+            if (document.readyState === 'complete') {
+                scheduleHide();
+            } else {
+                window.addEventListener('load', scheduleHide, { once: true });
+                // Fallback aman agar tidak pernah macet pada koneksi lambat
+                window.setTimeout(hideLoader, 1800);
+            }
+        }
+    }
+
+    // Top loading bar halus saat klik tautan antar halaman internal
+    if (navTransitionBar && !prefersReducedMotion) {
+        document.querySelectorAll('a[href]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href') || '';
+                if (
+                    !href ||
+                    href.startsWith('#') ||
+                    href.startsWith('mailto:') ||
+                    href.startsWith('tel:') ||
+                    link.target === '_blank' ||
+                    e.metaKey || e.ctrlKey || e.shiftKey || e.altKey
+                ) {
+                    return;
+                }
+                if (href.startsWith('/')) {
+                    navTransitionBar.classList.add('is-loading');
+                }
+            });
+        });
+    }
+
+    /* ----------------------------------------------------------------------
        1. Light & Dark Theme Switcher
        ---------------------------------------------------------------------- */
     const themeToggle = document.getElementById('themeToggle');
