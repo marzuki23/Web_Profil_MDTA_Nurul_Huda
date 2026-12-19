@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Halaman Tidak Ditemukan (404){% endblock %}
+
+{% block content %}
+<section class="section error-section">
+    <div class="container">
+        <div class="error-card" data-animate="fade-up">
+            <span class="error-code">404</span>
+            <h1 class="error-title">Halaman Tidak Ditemukan</h1>
+            <p class="error-desc">Maaf, alamat halaman yang Anda tuju tidak tersedia atau sudah dipindahkan. Silakan kembali ke Beranda atau jelajahi informasi PSDB kami.</p>
+            <div class="error-actions">
+                <a href="{{ url_for('home') }}" class="btn btn-primary btn-lg">
+                    <span>Kembali ke Beranda</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+                <a href="{{ url_for('psdb') }}" class="btn btn-secondary btn-lg">Lihat Info PSDB {{ madrasah.psdb_info.tahun_ajaran }}</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

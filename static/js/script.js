@@ -405,4 +405,211 @@ document.addEventListener('DOMContentLoaded', () => {
         const closeBtn = alert.querySelector('.flash-close');
         if (closeBtn) closeBtn.addEventListener('click', () => alert.remove());
     });
+
+    /* ----------------------------------------------------------------------
+       8. Floating Virtual Assistant Chatbot (Opsi 1 — Smart FAQ + WA Handoff)
+       ---------------------------------------------------------------------- */
+    const chatWidget = document.getElementById('chatbotWidget');
+    const chatPanel = document.getElementById('chatbotPanel');
+    const chatLauncher = document.getElementById('chatbotLauncher');
+    const chatClose = document.getElementById('chatbotClose');
+    const chatReset = document.getElementById('chatbotReset');
+    const chatMessages = document.getElementById('chatbotMessages');
+    const chatQuickReplies = document.getElementById('chatbotQuickReplies');
+    const chatForm = document.getElementById('chatbotForm');
+    const chatInput = document.getElementById('chatbotInput');
+
+    if (chatWidget && chatPanel && chatLauncher && chatMessages) {
+        const STORAGE_KEY = 'mdta-chat-history-v1';
+        const INITIAL_CHIPS = ['Biaya PSDB', 'Syarat Daftar', 'Jadwal Belajar', 'Jumlah Santri', 'Program Unggulan', 'Alamat & Lokasi'];
+        const WELCOME_MSG = {
+            role: 'bot',
+            text: 'Assalamu’alaikum! 👋\nSaya **Asisten Virtual MDTA Nurul Huda Muarareja**.\n\nSilakan pilih topik cepat di bawah atau ketik pertanyaan Anda seputar PSDB 2027/2028, biaya, jadwal belajar, maupun profil madrasah.',
+            links: [],
+            quick_replies: INITIAL_CHIPS
+        };
+
+        let history = [];
+        let isBusy = false;
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function formatReply(text) {
+            return escapeHtml(text)
+                .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.+?)\*/g, '<em>$1</em>')
+                .replace(/\n/g, '<br>');
+        }
+
+        function saveHistory() {
+            try {
+                sessionStorage.setItem(STORAGE_KEY, JSON.stringify(history.slice(-24)));
+            } catch (e) {}
+        }
+
+        function loadHistory() {
+            try {
+                const raw = sessionStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (e) {}
+            return [WELCOME_MSG];
+        }
+
+        function renderQuickReplies(chips) {
+            if (!chatQuickReplies) return;
+            chatQuickReplies.innerHTML = '';
+            (chips || []).forEach(label => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'quick-chip';
+                btn.textContent = label;
+                btn.addEventListener('click', () => sendMessage(label));
+                chatQuickReplies.appendChild(btn);
+            });
+        }
+
+        function appendMessageEl(msg) {
+            const wrapper = document.createElement('div');
+            wrapper.className = `chat-msg ${msg.role === 'user' ? 'chat-msg-user' : 'chat-msg-bot'}`;
+
+            const bubble = document.createElement('div');
+            bubble.className = 'chat-bubble';
+            bubble.innerHTML = msg.role === 'user' ? escapeHtml(msg.text) : formatReply(msg.text);
+            wrapper.appendChild(bubble);
+
+            if (msg.role === 'bot' && Array.isArray(msg.links) && msg.links.length > 0) {
+                const linkGroup = document.createElement('div');
+                linkGroup.className = 'chat-links';
+                msg.links.forEach(item => {
+                    const a = document.createElement('a');
+                    a.className = `chat-link-btn${item.variant === 'whatsapp' ? ' is-whatsapp' : ''}`;
+                    a.href = item.href;
+                    a.textContent = item.label;
+                    if (item.external) {
+                        a.target = '_blank';
+                        a.rel = 'noopener noreferrer';
+                    }
+                    linkGroup.appendChild(a);
+                });
+                wrapper.appendChild(linkGroup);
+            }
+
+            chatMessages.appendChild(wrapper);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function renderAll() {
+            chatMessages.innerHTML = '';
+            history.forEach(appendMessageEl);
+            const lastBot = [...history].reverse().find(m => m.role === 'bot');
+            renderQuickReplies((lastBot && lastBot.quick_replies) || INITIAL_CHIPS);
+        }
+
+        function setOpen(open) {
+            chatWidget.classList.toggle('is-open', open);
+            chatPanel.hidden = !open;
+            chatPanel.setAttribute('aria-hidden', String(!open));
+            chatLauncher.setAttribute('aria-expanded', String(open));
+            if (open) {
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+                if (chatInput && window.innerWidth > 640) {
+                    chatInput.focus();
+                }
+            }
+        }
+
+        async function sendMessage(text) {
+            const clean = (text || '').trim();
+            if (!clean || isBusy) return;
+            isBusy = true;
+
+            const userMsg = { role: 'user', text: clean };
+            history.push(userMsg);
+            appendMessageEl(userMsg);
+            saveHistory();
+
+            if (chatInput) chatInput.value = '';
+
+            // Typing indicator
+            const typingEl = document.createElement('div');
+            typingEl.className = 'chat-msg chat-msg-bot';
+            typingEl.innerHTML = '<div class="chat-bubble chat-typing" aria-label="Mengetik"><span></span><span></span><span></span></div>';
+            chatMessages.appendChild(typingEl);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            try {
+                const [res] = await Promise.all([
+                    fetch('/api/chat', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ message: clean })
+                    }),
+                    new Promise(r => window.setTimeout(r, 280))
+                ]);
+
+                const data = await res.json();
+                typingEl.remove();
+
+                const botMsg = {
+                    role: 'bot',
+                    text: data.reply || 'Maaf, terjadi kendala saat memproses pertanyaan Anda.',
+                    links: data.links || [],
+                    quick_replies: data.quick_replies || INITIAL_CHIPS
+                };
+                history.push(botMsg);
+                appendMessageEl(botMsg);
+                renderQuickReplies(botMsg.quick_replies);
+                saveHistory();
+            } catch (err) {
+                typingEl.remove();
+                const errMsg = {
+                    role: 'bot',
+                    text: 'Maaf, koneksi sedang terkendala. Silakan coba lagi atau hubungi panitia melalui halaman Kontak.',
+                    links: [{ label: 'Buka Halaman Kontak', href: '/contact', external: false }],
+                    quick_replies: INITIAL_CHIPS
+                };
+                history.push(errMsg);
+                appendMessageEl(errMsg);
+                renderQuickReplies(INITIAL_CHIPS);
+            } finally {
+                isBusy = false;
+            }
+        }
+
+        history = loadHistory();
+        renderAll();
+
+        chatLauncher.addEventListener('click', () => setOpen(chatPanel.hidden));
+        if (chatClose) chatClose.addEventListener('click', () => setOpen(false));
+        if (chatReset) {
+            chatReset.addEventListener('click', () => {
+                history = [WELCOME_MSG];
+                saveHistory();
+                renderAll();
+            });
+        }
+
+        if (chatForm) {
+            chatForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                sendMessage(chatInput ? chatInput.value : '');
+            });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !chatPanel.hidden) {
+                setOpen(false);
+                chatLauncher.focus();
+            }
+        });
+    }
 });

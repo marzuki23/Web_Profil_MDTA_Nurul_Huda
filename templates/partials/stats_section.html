@@ -1,0 +1,106 @@
+<!-- Statistik Santri & Dewan Asatidz -->
+<section class="section stats-section" aria-label="Statistik Santri dan Dewan Asatidz">
+    <div class="container">
+        <div class="section-header-center" data-animate="fade-up">
+            <span class="eyebrow">Data Madrasah</span>
+            <h2 class="section-heading">Santri Aktif &amp; Dewan Asatidz</h2>
+            <p class="section-subtitle">Komposisi santriwan, santriwati, serta tenaga pendidik yang aktif melaksanakan kegiatan belajar mengajar di MDTA Nurul Huda Muarareja.</p>
+        </div>
+
+        <div class="stats-bento-grid">
+            <!-- Kartu Santri -->
+            <article class="stat-bento-card" data-animate="fade-up" style="--stagger: 0;">
+                <div class="stat-bento-head">
+                    <div class="stat-head-left">
+                        <div class="stat-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        </div>
+                        <div>
+                            <h3>Santri Aktif</h3>
+                            <span class="stat-sub">Santriwan &amp; Santriwati</span>
+                        </div>
+                    </div>
+                    <div class="stat-total">
+                        <strong data-count-to="{{ data.statistik.total_santri }}">{{ data.statistik.total_santri }}</strong>
+                        <span>Total Santri</span>
+                    </div>
+                </div>
+
+                <div class="stat-bar" role="img" aria-label="Proporsi santri: {{ data.statistik.santri_laki_pct }}% santriwan dan {{ data.statistik.santri_perempuan_pct }}% santriwati">
+                    <span class="stat-bar-seg stat-bar-male" style="--bar-w: {{ data.statistik.santri_laki_pct }}%;"></span>
+                    <span class="stat-bar-seg stat-bar-female" style="--bar-w: {{ data.statistik.santri_perempuan_pct }}%;"></span>
+                </div>
+
+                <div class="stat-breakdown">
+                    <div class="stat-pill-box">
+                        <span class="stat-dot stat-dot-male" aria-hidden="true"></span>
+                        <div class="stat-pill-copy">
+                            <span class="stat-pill-label">Santriwan (Laki-laki)</span>
+                            <div class="stat-pill-num">
+                                <strong data-count-to="{{ data.statistik.santri_laki }}">{{ data.statistik.santri_laki }}</strong>
+                                <span class="stat-pct">{{ data.statistik.santri_laki_pct }}%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-pill-box">
+                        <span class="stat-dot stat-dot-female" aria-hidden="true"></span>
+                        <div class="stat-pill-copy">
+                            <span class="stat-pill-label">Santriwati (Perempuan)</span>
+                            <div class="stat-pill-num">
+                                <strong data-count-to="{{ data.statistik.santri_perempuan }}">{{ data.statistik.santri_perempuan }}</strong>
+                                <span class="stat-pct">{{ data.statistik.santri_perempuan_pct }}%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Kartu Dewan Asatidz -->
+            <article class="stat-bento-card" data-animate="fade-up" style="--stagger: 1;">
+                <div class="stat-bento-head">
+                    <div class="stat-head-left">
+                        <div class="stat-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                        </div>
+                        <div>
+                            <h3>Dewan Asatidz</h3>
+                            <span class="stat-sub">Ustadz &amp; Ustadzah</span>
+                        </div>
+                    </div>
+                    <div class="stat-total">
+                        <strong data-count-to="{{ data.statistik.total_asatidz }}">{{ data.statistik.total_asatidz }}</strong>
+                        <span>Total Pengajar</span>
+                    </div>
+                </div>
+
+                <div class="stat-bar" role="img" aria-label="Proporsi dewan asatidz: {{ data.statistik.asatidz_laki_pct }}% laki-laki dan {{ data.statistik.asatidz_perempuan_pct }}% perempuan">
+                    <span class="stat-bar-seg stat-bar-male" style="--bar-w: {{ data.statistik.asatidz_laki_pct }}%;"></span>
+                    <span class="stat-bar-seg stat-bar-female" style="--bar-w: {{ data.statistik.asatidz_perempuan_pct }}%;"></span>
+                </div>
+
+                <div class="stat-breakdown">
+                    <div class="stat-pill-box">
+                        <span class="stat-dot stat-dot-male" aria-hidden="true"></span>
+                        <div class="stat-pill-copy">
+                            <span class="stat-pill-label">Ustadz (Laki-laki)</span>
+                            <div class="stat-pill-num">
+                                <strong data-count-to="{{ data.statistik.asatidz_laki }}">{{ data.statistik.asatidz_laki }}</strong>
+                                <span class="stat-pct">{{ data.statistik.asatidz_laki_pct }}%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-pill-box">
+                        <span class="stat-dot stat-dot-female" aria-hidden="true"></span>
+                        <div class="stat-pill-copy">
+                            <span class="stat-pill-label">Ustadzah (Perempuan)</span>
+                            <div class="stat-pill-num">
+                                <strong data-count-to="{{ data.statistik.asatidz_perempuan }}">{{ data.statistik.asatidz_perempuan }}</strong>
+                                <span class="stat-pct">{{ data.statistik.asatidz_perempuan_pct }}%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>

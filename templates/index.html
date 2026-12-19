@@ -41,13 +41,13 @@
                 </div>
                 <div class="metric-divider" aria-hidden="true"></div>
                 <div class="metric-item">
-                    <strong>{{ data.akreditasi }}</strong>
-                    <span>Mutu Teruji</span>
+                    <strong data-count-to="{{ data.statistik.total_santri }}">{{ data.statistik.total_santri }}</strong>
+                    <span>Santri Aktif</span>
                 </div>
                 <div class="metric-divider" aria-hidden="true"></div>
                 <div class="metric-item">
-                    <strong>15.00–17.00</strong>
-                    <span>Senin – Sabtu</span>
+                    <strong data-count-to="{{ data.statistik.total_asatidz }}">{{ data.statistik.total_asatidz }}</strong>
+                    <span>Dewan Asatidz</span>
                 </div>
             </div>
         </div>
@@ -63,7 +63,7 @@
 
                 <div class="showcase-footer">
                     <div class="showcase-caption-wrap">
-                        <span class="showcase-counter" id="heroCounter">01 / 0{{ data.hero_slides|length }}</span>
+                        <span class="showcase-counter" id="heroCounter">01 / {{ '%02d'|format(data.hero_slides|length) }}</span>
                         <p class="showcase-caption" id="heroCaption">{{ data.hero_slides[0].caption }}</p>
                     </div>
                     <div class="showcase-nav">
@@ -133,15 +133,15 @@
     <div class="container about-home-grid">
         <div class="about-home-visual" data-animate="fade-right">
             <div class="media-card">
-                <img src="{{ url_for('static', filename='images/gallery/foto11.jpg') }}" alt="Santri belajar di ruang kelas MDTA Nurul Huda" loading="lazy">
+                <img src="{{ url_for('static', filename='images/gallery/2026/pembelajaran-santri.jpg') }}" alt="Santri belajar di ruang kelas MDTA Nurul Huda" loading="lazy">
             </div>
             <div class="media-sub-row">
                 <div class="media-mini-card">
-                    <img src="{{ url_for('static', filename='images/gallery/foto17.jpg') }}" alt="Dewan Asatidz MDTA Nurul Huda" loading="lazy">
+                    <img src="{{ url_for('static', filename='images/gallery/2026/kepala-dewan-assatidz-mdta-nurul-huda-muarareja.jpg') }}" alt="Kepala &amp; Dewan Asatidz MDTA Nurul Huda" loading="lazy">
                     <span>Dewan Asatidz</span>
                 </div>
                 <div class="media-mini-card">
-                    <img src="{{ url_for('static', filename='images/gallery/foto16.jpg') }}" alt="Piala Prestasi PORSADIN" loading="lazy">
+                    <img src="{{ url_for('static', filename='images/gallery/2026/porsadin-pekan-olahraga-santri-diniyah.jpg') }}" alt="Kontingen PORSADIN MDTA Nurul Huda" loading="lazy">
                     <span>Prestasi PORSADIN</span>
                 </div>
             </div>
@@ -170,6 +170,8 @@
 </section>
 
 <!-- Program Unggulan -->
+{% include 'partials/stats_section.html' %}
+
 <section class="section surface-alt-section">
     <div class="container">
         <div class="section-header-center" data-animate="fade-up">
@@ -225,7 +227,7 @@
                     data-lightbox-src="{{ url_for('static', filename='images/' + image.src) }}"
                     data-lightbox-caption="{{ image.alt }}"
                     aria-label="Perbesar foto: {{ image.alt }}">
-                <img src="{{ url_for('static', filename='images/' + image.src) }}" alt="{{ image.alt }}" class="gallery-image" loading="lazy">
+                <img src="{{ url_for('static', filename='images/' + image.src) }}" alt="{{ image.alt }}" class="gallery-image {% if image.portrait %}object-top{% endif %}" loading="lazy">
                 <div class="gallery-overlay">
                     <span class="gallery-zoom-badge" aria-hidden="true">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
@@ -245,14 +247,14 @@
             <div class="cta-copy">
                 <span class="pill pill-light">PSDB Tahun Ajaran {{ data.psdb_info.tahun_ajaran }}</span>
                 <h2>{{ data.psdb_info.subtitle }}</h2>
-                <p>Pendaftaran dibuka dalam 2 gelombang (Februari – Mei 2026). Konsultasikan pendaftaran putra-putri Anda bersama panitia kami secara langsung.</p>
+                <p>Pendaftaran dibuka dalam 2 gelombang (Februari – Mei 2027). Konsultasikan pendaftaran putra-putri Anda bersama panitia kami secara langsung.</p>
             </div>
             <div class="cta-actions">
-                <a href="{{ url_for('psdb') }}" class="btn btn-white btn-lg">
-                    <span>Info &amp; Rincian PSDB</span>
+                <a href="{{ data.psdb_info.form_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-white btn-lg">
+                    <span>Isi Formulir Pendaftaran</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                 </a>
-                <a href="https://wa.me/{{ data.psdb_info.whatsapp_number }}?text={{ data.psdb_info.whatsapp_message | urlencode }}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-light btn-lg">Chat WhatsApp Panitia</a>
+                <a href="{{ url_for('psdb') }}" class="btn btn-ghost-light btn-lg">Info &amp; Rincian PSDB</a>
             </div>
         </div>
     </div>
